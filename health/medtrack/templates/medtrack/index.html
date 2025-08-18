@@ -356,42 +356,59 @@
 
   <!-- Scripts -->
   <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      let today = new Date().toISOString().split("T")[0];
-      document.getElementById("date").value = today;
-    });
+document.addEventListener("DOMContentLoaded", function () {
+  let today = new Date().toISOString().split("T")[0];
 
-    const dateInput = document.getElementById("date");
-    const timeInput = document.getElementById("time");
-    const errorEl = document.getElementById("error");
+  // Set today's date as default and minimum allowed
+  let dateInput = document.getElementById("date");
+  dateInput.value = today;
+  dateInput.setAttribute("min", today);
 
-    function validateDateTime() {
-      let dateVal = dateInput.value;
-      let timeVal = timeInput.value;
-      if (!dateVal || !timeVal) { errorEl.textContent = ""; return; }
-      let selectedDateTime = new Date(dateVal + "T" + timeVal);
-      let now = new Date();
-      errorEl.textContent = (selectedDateTime < now) ? "⚠️ You cannot choose a past time." : "";
+  const timeInput = document.getElementById("time");
+  const errorEl = document.getElementById("error");
+
+  function validateDateTime() {
+    let dateVal = dateInput.value;
+    let timeVal = timeInput.value;
+    if (!dateVal || !timeVal) { 
+      errorEl.textContent = ""; 
+      return; 
     }
-    timeInput.addEventListener("input", validateDateTime);
-    dateInput.addEventListener("input", validateDateTime);
 
-    document.getElementById("appointmentForm").addEventListener("submit", function (event) {
-      event.preventDefault();
-      validateDateTime();
-      if (errorEl.textContent !== "") return;
-      Swal.fire({
-        icon: 'success',
-        title: '🎉 Appointment Booked!',
-        html: `<p>Your appointment is scheduled on <b>${dateInput.value}</b> at <b>${timeInput.value}</b>.</p>`,
-        confirmButtonText: 'Awesome!',
-        confirmButtonColor: '#1976d2',
-        background: '#fff',
-        color: '#333',
-        showClass: {popup: 'animate__animated animate__zoomIn'},
-        hideClass: {popup: 'animate__animated animate__fadeOutDown'}
-      }).then(() => { window.location.href = "/dashboard"; });
+    let selectedDateTime = new Date(dateVal + "T" + timeVal);
+    let now = new Date();
+
+    if (selectedDateTime < now) {
+      errorEl.textContent = "⚠️ You cannot choose a past time.";
+    } else {
+      errorEl.textContent = "";
+    }
+  }
+
+  timeInput.addEventListener("input", validateDateTime);
+  dateInput.addEventListener("input", validateDateTime);
+
+  document.getElementById("appointmentForm").addEventListener("submit", function (event) {
+    event.preventDefault();
+    validateDateTime();
+
+    if (errorEl.textContent !== "") return;
+
+    Swal.fire({
+      icon: 'success',
+      title: '🎉 Appointment Booked!',
+      html: `<p>Your appointment is scheduled on <b>${dateInput.value}</b> at <b>${timeInput.value}</b>.</p>`,
+      confirmButtonText: 'Awesome!',
+      confirmButtonColor: '#1976d2',
+      background: '#fff',
+      color: '#333',
+      showClass: {popup: 'animate__animated animate__zoomIn'},
+      hideClass: {popup: 'animate__animated animate__fadeOutDown'}
+    }).then(() => { 
+      window.location.href = "/dashboard"; 
     });
-  </script>
+  });
+});
+</script>
 </body>
 </html>
