@@ -1,498 +1,397 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>HealthCare - Book Appointment</title>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HealthCare+ | Book Appointment</title>
 
-    <!-- Bootstrap 5 -->
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-    />
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
 
-    <!-- Animate.css -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
-    />
+  <!-- Animate.css -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
 
-    <!-- Google Fonts -->
-    <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
-      rel="stylesheet"
-    />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet"/>
 
-    <style>
-      body {
-        font-family: "Poppins", sans-serif;
-        background: linear-gradient(120deg, #2e86c1, #5dade2);
-        color: white;
-        overflow-x: hidden;
-      }
-      .hero {
-        height: 100vh;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        text-align: center;
-      }
-      .btn-modern {
-        border-radius: 30px;
-        padding: 12px 30px;
-        font-weight: 600;
-        transition: all 0.3s ease-in-out;
-      }
-      .btn-modern:hover {
-        transform: scale(1.05);
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-      }
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
-      .card {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-        gap: 20px;
-        padding: 20px;
-      }
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #0d47a1, #1976d2);
+      color: white;
+      overflow-x: hidden;
+    }
 
-      .about-card {
-        background: white;
-        padding: 20px;
-        border-radius: 12px;
-        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-        text-align: center;
-        transition: transform 0.3s ease;
-      }
+    /* Navbar */
+    .navbar {
+      backdrop-filter: blur(10px);
+      background: rgba(0, 0, 0, 0.4) !important;
+      padding: 15px 30px;
+      transition: all 0.3s ease;
+    }
+    .navbar a {
+      transition: 0.3s ease;
+    }
+    .navbar a:hover {
+      opacity: 0.85;
+    }
 
-      .about-card:hover {
-        transform: translateY(-5px);
-      }
-      .glass-card {
-        border-radius: 20px;
-        background: rgba(255, 255, 255, 0.85);
-        backdrop-filter: blur(12px);
-        color: #000;
-        transition: all 0.3s ease;
-      }
-      .glass-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
-      }
-      footer {
-        background: rgba(0, 0, 0, 0.4);
-        padding: 20px 0;
-        text-align: center;
-        color: #eee;
-        margin-top: 50px;
-      }
-      /* Animations */
-      @keyframes fadeInDown {
-        from {
-          opacity: 0;
-          transform: translateY(-20px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-      @keyframes fadeInUp {
-        from {
-          opacity: 0;
-          transform: translateY(20px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-      @keyframes fadeIn {
-        from {
-          opacity: 0;
-        }
-        to {
-          opacity: 1;
-        }
-      }
+    /* Hero */
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 15px;
+    }
+    .hero h1 {
+      font-size: 3.2rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
 
-      /* Responsive */
-      @media (max-width: 768px) {
-        header h1 {
-          font-size: 2rem;
-        }
-        .about {
-          flex-direction: column;
-        }
+    .btn-modern {
+      border-radius: 50px;
+      padding: 12px 32px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      transition: all 0.3s ease-in-out;
+    }
+    .btn-modern:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Cards */
+    .about-card {
+      background: white;
+      border-radius: 18px;
+      padding: 30px 20px;
+      transition: all 0.3s ease;
+      border: none;
+    }
+    .about-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    }
+    .about-card .icon {
+      font-size: 3rem;
+      margin-bottom: 15px;
+    }
+
+    /* Glassmorphic Form */
+    .glass-card {
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(14px);
+      color: #000;
+      transition: all 0.3s ease;
+    }
+    .glass-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .appointment-section {
+      background: linear-gradient(135deg, #f0f8ff, #e6f7ff);
+      padding: 80px 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .appointment-card {
+      background: #fff;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      max-width: 500px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .appointment-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    }
+
+    .appointment-card .title {
+      font-size: 2rem;
+      color: #0077b6;
+      margin-bottom: 10px;
+    }
+
+    .appointment-card .subtitle {
+      font-size: 1.1rem;
+      color: #444;
+      margin-bottom: 20px;
+    }
+
+    .appointment-card .subtitle span {
+      color: #0096c7;
+      font-weight: bold;
+    }
+
+    .features {
+      list-style: none;
+      padding: 0;
+      margin: 20px 0;
+      text-align: left;
+    }
+
+    .features li {
+      font-size: 1rem;
+      margin: 10px 0;
+      color: #222;
+      display: flex;
+      align-items: center;
+    }
+
+    .features li::before {
+      content: "✔️";
+      margin-right: 10px;
+      color: #38b000;
+    }
+
+    .btn-book {
+      display: inline-block;
+      padding: 12px 28px;
+      font-size: 1.1rem;
+      background: #0077b6;
+      color: #fff;
+      border-radius: 30px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .btn-book:hover {
+      background: #0096c7;
+      box-shadow: 0 5px 15px rgba(0, 150, 199, 0.3);
+    }
+
+    /* Form Inputs */
+    .form-control {
+      border-radius: 14px;
+      border: 1px solid #ddd;
+      padding: 14px 16px;
+      transition: 0.3s ease;
+      font-size: 0.95rem;
+    }
+    .form-control:focus {
+      border-color: #1976d2;
+      box-shadow: 0 0 10px rgba(25, 118, 210, 0.3);
+    }
+
+    /* Hospitals */
+    .hospital-card {
+      border: none;
+      transition: all 0.3s ease;
+      border-radius: 20px;
+    }
+    .hospital-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+    }
+
+    /* Testimonials */
+    .testimonial-card {
+      background: #f9f9f9; /* light background */
+      color: #000 !important; /* force black text */
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 35px rgba(0,0,0,0.18);
+    }
+
+    /* Footer */
+    footer {
+      background: rgba(0, 0, 0, 0.6);
+      padding: 25px 0;
+      text-align: center;
+      color: #eee;
+      margin-top: 50px;
+    }
+    footer small {
+      opacity: 0.8;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2rem;
       }
-    </style>
-  </head>
-  <body>
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-transparent px-4">
-      <a class="navbar-brand fw-bold fs-3" href="#">HealthCare+</a>
-      <div class="ms-auto">
-        <a href="{% url 'login' %}" class="btn btn-light btn-modern me-2">Login</a>
-        <a href="{% url 'signup' %}" class="btn btn-warning btn-modern me-2">Sign Up</a>
-        <a href="#book" class="btn btn-success btn-modern">Book Appointment</a>
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow-sm">
+    <a class="navbar-brand fw-bold fs-3" href="#">HealthCare+</a>
+    <div class="ms-auto">
+      <a href="{% url 'login' %}" class="btn btn-light btn-modern me-2">Login</a>
+      <a href="{% url 'signup' %}" class="btn btn-warning btn-modern me-2">Sign Up</a>
+      <a href="#book" class="btn btn-success btn-modern">Book Appointment</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1 class="fw-bold animate__animated animate__fadeInDown">Your Health, Our Priority</h1>
+    <p class="lead animate__animated animate__fadeInUp mt-3">
+      Book appointments, consult doctors & access records — all in one place.
+    </p>
+    <a href="#book" class="btn btn-light btn-modern mt-4 animate__animated animate__zoomIn">Get Started</a>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="py-5 bg-light text-dark" id="about">
+    <div class="container text-center">
+      <h2 class="fw-bold display-6 mb-5">Why Choose <span style="color:#1976d2;">HealthCare+</span></h2>
+      <div class="row g-4">
+        <div class="col-md-3"><div class="about-card h-100"><div class="icon" style="color:#1976d2;">🩺</div><h5 class="fw-bold">Expert Doctors</h5><p>Consult with top-certified doctors.</p></div></div>
+        <div class="col-md-3"><div class="about-card h-100"><div class="icon" style="color:#28a745;">⏱</div><h5 class="fw-bold">Quick Appointments</h5><p>Skip queues with instant booking.</p></div></div>
+        <div class="col-md-3"><div class="about-card h-100"><div class="icon" style="color:#ff5733;">📞</div><h5 class="fw-bold">24/7 Support</h5><p>Round-the-clock helpline for you.</p></div></div>
+        <div class="col-md-3"><div class="about-card h-100"><div class="icon" style="color:#9b59b6;">📂</div><h5 class="fw-bold">Access Records</h5><p>View history securely anytime.</p></div></div>
       </div>
-    </nav>
+    </div>
+  </section>
 
-    <!-- Hero Section -->
-    <section class="hero">
-      <h1 class="fw-bold animate__animated animate__fadeInDown">
-        Your Health, Our Priority
-      </h1>
-      <p class="lead animate__animated animate__fadeInUp">
-        Book appointments, consult doctors, and access your health records — all
-        in one place.
-      </p>
-      <a
-        href="#book"
-        class="btn btn-light btn-modern mt-4 animate__animated animate__zoomIn"
-        >Get Started</a
-      >
-    </section>
-
-    <!-- Ultra Modern About Section -->
-    <section class="py-5" id="about">
-      <div class="container text-center">
-        <h2
-          class="fw-bold display-5 mb-5 animate__animated animate__fadeInDown"
-        >
-          Why Choose <span style="color: #ffdd57">HealthCare+</span>
-        </h2>
-        <div class="row g-4">
-          <!-- Card 1 -->
-          <div class="col-md-4 animate__animated animate__fadeInUp">
-            <div
-              class="about-card p-4 shadow-lg rounded bg-white text-dark h-100"
-            >
-              <div class="icon mb-3" style="font-size: 3rem; color: #2e86c1">
-                🩺
-              </div>
-              <h5 class="fw-bold">Expert Doctors</h5>
-              <p>
-                Consult with top-certified doctors in every specialty —
-                available online or in-person.
-              </p>
-            </div>
-          </div>
-          <!-- Card 2 -->
-          <div
-            class="col-md-4 animate__animated animate__fadeInUp"
-            style="animation-delay: 0.2s"
-          >
-            <div
-              class="about-card p-4 shadow-lg rounded bg-white text-dark h-100"
-            >
-              <div class="icon mb-3" style="font-size: 3rem; color: #28a745">
-                ⏱
-              </div>
-              <h5 class="fw-bold">Quick Appointments</h5>
-              <p>
-                Skip long queues with real-time booking and instant confirmation
-                from any device.
-              </p>
-            </div>
-          </div>
-          <!-- Card 3 -->
-          <div
-            class="col-md-4 animate__animated animate__fadeInUp"
-            style="animation-delay: 0.4s"
-          >
-            <div
-              class="about-card p-4 shadow-lg rounded bg-white text-dark h-100"
-            >
-              <div class="icon mb-3" style="font-size: 3rem; color: #ff5733">
-                📞
-              </div>
-              <h5 class="fw-bold">24/7 Support</h5>
-              <p>
-                Our medical helpline and appointment services are available
-                round-the-clock.
-              </p>
-            </div>
-          </div>
-          /n/n
+  <!-- Book Appointment -->
+  <section class="py-5" id="book">
+    <div class="container">
+      <div class="row align-items-center">
+        <!-- Info -->
+        <div class="col-md-6 mb-4">
+          <h2 class="fw-bold mb-3">Book Your Appointment</h2>
+          <p class="fs-6">Choose your doctor, hospital & time — in just a few clicks.</p>
+          <ul class="list-unstyled fs-6">
+            <li>✅ Access top specialists</li>
+            <li>✅ Instant confirmations</li>
+            <li>✅ Manage appointments easily</li>
+            <li>✅ 24/7 patient support</li>
+          </ul>
         </div>
-        <!-- Card 4 -->
-        <div
-          class="col-md-3 animate__animated animate__fadeInUp"
-          style="animation-delay: 0.6s"
-        >
-          <div
-            class="about-card p-4 shadow-lg rounded bg-white text-dark h-100"
-          >
-            <div class="icon mb-3" style="font-size: 3rem; color: #9b59b6">
-              📂
-            </div>
-            <h5 class="fw-bold">Access Your Records Anytime</h5>
-            <p>
-              Securely view your medical history and test results anywhere,
-              anytime.
-            </p>
+        <!-- Form -->
+        <div class="col-md-6">
+          <div class="glass-card p-4 shadow-lg">
+            <h4 class="fw-bold text-center mb-4">Book Appointment</h4>
+            <form id="appointmentForm">
+              <input type="text" class="form-control mb-3" placeholder="Patient ID" required/>
+              <select class="form-control mb-3" required>
+                <option value="">Select City</option><option>Mumbai</option><option>Delhi</option><option>Bangalore</option><option>Chennai</option>
+              </select>
+              <select class="form-control mb-3" required>
+                <option value="">Select Hospital</option><option>City Care Hospital</option><option>Metro Health</option><option>LifeLine Medical</option><option>Green Valley Clinic</option>
+              </select>
+              <select class="form-control mb-3" required>
+                <option value="">Select Department</option><option>Cardiology</option><option>Neurology</option><option>Orthopedics</option><option>Pediatrics</option><option>Dermatology</option>
+              </select>
+              <input type="date" id="date" name="date" class="form-control mb-3" required/>
+              <input type="time" id="time" name="time" class="form-control mb-1" required/>
+              <small id="error" style="color:red;font-weight:600;"></small>
+              <select class="form-control mb-3" required>
+                <option value="">Purpose of Visit</option><option>Consultation</option><option>Follow-up</option><option>Medical Test</option><option>Treatment</option>
+              </select>
+              <button class="btn btn-success w-100 btn-modern" type="submit">Book Now</button>
+            </form>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Book Appointment Section -->
-    <section class="py-5" id="book">
-      <div class="container">
-        <div class="row align-items-center">
-          <!-- Left Side: Useful & Attractive Content (Slightly wider at 7 columns) -->
-          <div class="col-md-7 animate__animated animate__fadeInLeft">
-            <div
-              class="p-4 bg-white rounded shadow-lg d-flex flex-column justify-content-center mx-auto"
-              style="
-                color: #000;
-                max-height: 450px;
-                overflow-y: auto;
-                background: linear-gradient(135deg, #ffffff, #e9f0fb);
-                border: 1px solid #5dade2;
-              "
-            >
-              <h2 class="fw-bold mb-3" style="color: #2e86c1">
-                Why Choose <span style="color: #ffdd57">HealthCare+</span>?
-              </h2>
-
-              <p class="mb-3 fs-6">
-                We make healthcare simple, fast, and reliable. Here's why
-                patients trust us:
-              </p>
-              <ul class="list-unstyled fs-6">
-                <li class="mb-3 d-flex align-items-start gap-2">
-                  <span style="font-size: 1.4rem; color: #2980b9">🩺</span>
-                  <div>
-                    <strong>Top Doctors:</strong> Access to certified
-                    specialists across all fields.
-                  </div>
-                </li>
-                <li class="mb-3 d-flex align-items-start gap-2">
-                  <span style="font-size: 1.4rem; color: #27ae60">⏱</span>
-                  <div>
-                    <strong>Quick Booking:</strong> Schedule appointments
-                    instantly with real-time availability.
-                  </div>
-                </li>
-                <li class="mb-3 d-flex align-items-start gap-2">
-                  <span style="font-size: 1.4rem; color: #2980b9">📱</span>
-                  <div>
-                    <strong>Anytime Access:</strong> Manage appointments and
-                    records on the go.
-                  </div>
-                </li>
-                <li class="mb-3 d-flex align-items-start gap-2">
-                  <span style="font-size: 1.4rem; color: #e67e22">💬</span>
-                  <div>
-                    <strong>24/7 Support:</strong> Our team is here whenever you
-                    need assistance.
-                  </div>
-                </li>
-              </ul>
-              <p class="mt-auto fs-6 text-secondary">
-                Ready for a hassle-free healthcare experience? Book your
-                appointment now!
-              </p>
-            </div>
-          </div>
-
-          <!-- Right Side: Book Appointment Form -->
-          <div class="col-md-5 animate__animated animate__fadeInRight">
-            <div class="card glass-card p-4 shadow-lg">
-              <h4 class="fw-bold text-center mb-4">Book Appointment</h4>
-              <form id="appointmentForm">
-                <input
-                  type="text"
-                  class="form-control mb-3"
-                  placeholder="Patient ID"
-                  required
-                />
-                <select class="form-control mb-3" required>
-                  <option value="">Select City</option>
-                  <option>Mumbai</option>
-                  <option>Delhi</option>
-                  <option>Bangalore</option>
-                  <option>Chennai</option>
-                </select>
-                <select class="form-control mb-3" required>
-                  <option value="">Select Hospital</option>
-                  <option>City Care Hospital</option>
-                  <option>Metro Health</option>
-                  <option>LifeLine Medical</option>
-                  <option>Green Valley Clinic</option>
-                </select>
-                <select class="form-control mb-3" required>
-                  <option value="">Select Department</option>
-                  <option>Cardiology</option>
-                  <option>Neurology</option>
-                  <option>Orthopedics</option>
-                  <option>Pediatrics</option>
-                  <option>Dermatology</option>
-                </select>
-                <input
-                  type="date"
-                  id="appointmentDate"
-                  class="form-control mb-3"
-                  required
-                />
-                <input
-                  type="time"
-                  id="appointmentTime"
-                  class="form-control mb-3"
-                  required
-                />
-                <select class="form-control mb-3" required>
-                  <option value="">Select Purpose of Visit</option>
-                  <option>Consultation</option>
-                  <option>Follow-up</option>
-                  <option>Medical Test</option>
-                  <option>Treatment</option>
-                </select>
-                <button class="btn btn-success w-100 btn-modern" type="submit">
-                  Book Now
-                </button>
-              </form>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- Bootstrap Modal for Booking Confirmation -->
-    <!-- Booking Confirmation Modal -->
-    <div
-      class="modal fade"
-      id="bookingSuccessModal"
-      tabindex="-1"
-      aria-labelledby="bookingSuccessModalLabel"
-      aria-hidden="true"
-    >
-      <div class="modal-dialog modal-dialog-centered" style="max-width: 400px">
-        <div
-          class="modal-content text-center p-4 rounded-4 shadow-lg"
-          style="
-            background: linear-gradient(135deg, #d4edda, #a3d7a5);
-            border: none;
-          "
-        >
-          <!-- Success Icon -->
-          <div
-            class="mx-auto mb-3"
-            style="
-              font-size: 4rem;
-              color: #28a745;
-              filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
-            "
-          >
-            ✅
-          </div>
-          <!-- Title -->
-          <h4
-            id="bookingSuccessModalLabel"
-            class="mb-3 fw-bold"
-            style="color: #155724"
-          >
-            Booking Successful!
-          </h4>
-          <!-- Message -->
-          <p class="mb-4 fs-6" style="color: #155724; font-weight: 500">
-            Your appointment has been booked successfully. We look forward to
-            seeing you!
-          </p>
-          <!-- Close Button -->
-          <button
-            type="button"
-            class="btn btn-success btn-modern px-5 py-2 fw-semibold"
-            data-bs-dismiss="modal"
-            style="
-              border-radius: 30px;
-              box-shadow: 0 6px 12px rgba(40, 167, 69, 0.4);
-              transition: all 0.3s ease;
-            "
-            onmouseover="this.style.boxShadow='0 8px 20px rgba(40, 167, 69, 0.6)';"
-            onmouseout="this.style.boxShadow='0 6px 12px rgba(40, 167, 69, 0.4)';"
-          >
-            OK
-          </button>
         </div>
       </div>
     </div>
+  </section>
 
-    <!-- Footer -->
-    <footer>
-      <p class="mb-0">&copy; 2025 HealthCare+. All Rights Reserved.</p>
-      <small>Contact: support@healthcare.com | +91 98765 43210</small>
-    </footer>
+  <!-- Partner Hospitals -->
+  <section class="py-5 bg-white text-dark">
+    <div class="container text-center">
+      <h2 class="fw-bold mb-5">Our Partner <span style="color:#1976d2;">Hospitals</span></h2>
+      <div class="row g-4">
+        <div class="col-md-3 col-sm-6"><div class="card hospital-card p-3 text-center"><img src="https://via.placeholder.com/200x120" class="img-fluid rounded mb-3"/><h5 class="fw-bold">Apollo Hospitals</h5><p class="text-muted">Chennai</p></div></div>
+        <div class="col-md-3 col-sm-6"><div class="card hospital-card p-3 text-center"><img src="https://via.placeholder.com/200x120" class="img-fluid rounded mb-3"/><h5 class="fw-bold">Fortis Hospitals</h5><p class="text-muted">Bangalore</p></div></div>
+        <div class="col-md-3 col-sm-6"><div class="card hospital-card p-3 text-center"><img src="https://via.placeholder.com/200x120" class="img-fluid rounded mb-3"/><h5 class="fw-bold">AIIMS</h5><p class="text-muted">Delhi</p></div></div>
+        <div class="col-md-3 col-sm-6"><div class="card hospital-card p-3 text-center"><img src="https://via.placeholder.com/200x120" class="img-fluid rounded mb-3"/><h5 class="fw-bold">CMC</h5><p class="text-muted">Vellore</p></div></div>
+      </div>
+    </div>
+  </section>
 
-    <!-- Scripts -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-      document
-        .getElementById("appointmentForm")
-        .addEventListener("submit", function (e) {
-          e.preventDefault(); // Stop form from submitting
-          var bookingModal = new bootstrap.Modal(
-            document.getElementById("bookingSuccessModal")
-          );
-          bookingModal.show();
-        });
-      const dateInput = document.getElementById("appointmentDate");
-      const timeInput = document.getElementById("appointmentTime");
+  <!-- Testimonials -->
+  <section class="py-5 text-center text-white" style="background: linear-gradient(135deg,#0d47a1,#1976d2);">
+    <div class="container">
+      <h2 class="fw-bold mb-5">What Our Patients Say</h2>
+      <div class="row g-4">
+        <div class="col-md-4"><div class="testimonial-card"><p>"Booking was super easy! The doctors were very professional."</p><h6 class="fw-bold mt-3">- Rohan Gupta</h6></div></div>
+        <div class="col-md-4"><div class="testimonial-card"><p>"HealthCare+ saved me so much time. Instant confirmation is amazing!"</p><h6 class="fw-bold mt-3">- Neha Kapoor</h6></div></div>
+        <div class="col-md-4"><div class="testimonial-card"><p>"Best medical platform I’ve used. Very smooth experience."</p><h6 class="fw-bold mt-3">- Arjun Patel</h6></div></div>
+      </div>
+    </div>
+  </section>
 
-      function setMinDate() {
-        const today = new Date();
-        const yyyy = today.getFullYear();
-        const mm = String(today.getMonth() + 1).padStart(2, "0");
-        const dd = String(today.getDate()).padStart(2, "0");
-        const minDate = `${yyyy}-${mm}-${dd}`;
-        dateInput.min = minDate;
-      }
+  <!-- CTA -->
+  <section class="py-5">
+    <div class="container">
+      <div class="p-5 text-center rounded-4 shadow-lg" style="background: linear-gradient(135deg,#1976d2,#42a5f5);color:white;">
+        <h2 class="fw-bold mb-3">Take Control of Your Health Today</h2>
+        <p class="mb-4">Book your appointment at top hospitals with ease and confidence.</p>
+        <a href="#book" class="btn btn-light btn-lg rounded-pill px-5 shadow-sm">Book Appointment</a>
+      </div>
+    </div>
+  </section>
 
-      function validateTime() {
-        const selectedDate = new Date(dateInput.value);
-        const today = new Date();
+  <!-- Footer -->
+  <footer>
+    <p class="mb-0">&copy; 2025 HealthCare+. All Rights Reserved.</p>
+    <small>support@healthcare.com | +91 98765 43210</small>
+  </footer>
 
-        if (!dateInput.value) {
-          timeInput.disabled = true;
-          return;
-        } else {
-          timeInput.disabled = false;
-        }
+  <!-- Scripts -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      let today = new Date().toISOString().split("T")[0];
+      document.getElementById("date").value = today;
+    });
 
-        // If selected date is today, restrict past times
-        if (
-          selectedDate.getFullYear() === today.getFullYear() &&
-          selectedDate.getMonth() === today.getMonth() &&
-          selectedDate.getDate() === today.getDate()
-        ) {
-          const nowHours = today.getHours();
-          const nowMinutes = today.getMinutes();
+    const dateInput = document.getElementById("date");
+    const timeInput = document.getElementById("time");
+    const errorEl = document.getElementById("error");
 
-          // Format current time as HH:MM for min attribute
-          const minTime = `${String(nowHours).padStart(2, "0")}:${String(
-            nowMinutes
-          ).padStart(2, "0")}`;
-          timeInput.min = minTime;
+    function validateDateTime() {
+      let dateVal = dateInput.value;
+      let timeVal = timeInput.value;
+      if (!dateVal || !timeVal) { errorEl.textContent = ""; return; }
+      let selectedDateTime = new Date(dateVal + "T" + timeVal);
+      let now = new Date();
+      errorEl.textContent = (selectedDateTime < now) ? "⚠️ You cannot choose a past time." : "";
+    }
+    timeInput.addEventListener("input", validateDateTime);
+    dateInput.addEventListener("input", validateDateTime);
 
-          // If current time chosen is before minTime, reset it
-          if (timeInput.value && timeInput.value < minTime) {
-            timeInput.value = minTime;
-          }
-        } else {
-          // For future dates, no min time restriction
-          timeInput.min = "00:00";
-        }
-      }
-
-      // Initialize min date on page load
-      window.addEventListener("load", () => {
-        setMinDate();
-        validateTime();
-      });
-
-      // Re-validate time when date changes
-      dateInput.addEventListener("change", validateTime);
-    </script>
-  </body>
+    document.getElementById("appointmentForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+      validateDateTime();
+      if (errorEl.textContent !== "") return;
+      Swal.fire({
+        icon: 'success',
+        title: '🎉 Appointment Booked!',
+        html: `<p>Your appointment is scheduled on <b>${dateInput.value}</b> at <b>${timeInput.value}</b>.</p>`,
+        confirmButtonText: 'Awesome!',
+        confirmButtonColor: '#1976d2',
+        background: '#fff',
+        color: '#333',
+        showClass: {popup: 'animate__animated animate__zoomIn'},
+        hideClass: {popup: 'animate__animated animate__fadeOutDown'}
+      }).then(() => { window.location.href = "/dashboard"; });
+    });
+  </script>
+</body>
 </html>
